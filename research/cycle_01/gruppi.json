@@ -1,0 +1,17 @@
+{
+  "indice": "SPY QQQ IWM DIA",
+  "settore": "XLK XLF XLE XLV XLY XLP XLU XLI XLB XLRE XLC",
+  "macro": "TLT GLD",
+  "tecnologia": "AAPL MSFT NVDA AMD INTC AVGO CSCO ORCL",
+  "comunicazione": "GOOGL META NFLX DIS VZ T",
+  "discrezionali": "AMZN TSLA HD MCD NKE SBUX",
+  "finanza": "JPM BAC GS MS WFC C",
+  "salute": "JNJ UNH MRK PFE LLY ABBV",
+  "energia": "XOM CVX COP SLB EOG OXY",
+  "difensivi": "KO PEP WMT COST PG CL",
+  "industria": "CAT BA HON UPS UNP DE",
+  "materiali": "FCX NEM NUE SHW APD",
+  "servizi_pubblici": "NEE DUK SO AEP EXC",
+  "immobiliare": "AMT PLD SPG O EQIX",
+  "ETF_altri": "SMH XBI KRE XRT HYG LQD EEM EFA USO SLV VNQ IEF"
+}
