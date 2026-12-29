@@ -72,3 +72,7 @@ python -m research.replay_v2.prova_quote --data ../campioni
 ```
 
 La regressione esamina i 199 casi identificati su 4.404 finestre sperimentali. In tutti quei casi anche il primo minuto teoricamente acquistabile è successivo al primo minuto della finestra. La V2 attende un minuto e non deve attribuire un target osservato soltanto prima dell'acquisto. Le posizioni prive di quotazione di uscita restano esplicitamente aperte. Questa è una prova di sequenza e non una statistica di rendimento.
+
+## Verifiche su archivi locali
+
+La [guida ai confronti](CONFRONTO.md) spiega come separare prove per titolo, costo del minuto di attesa ed effetto della conferma. Include il controllo a parità di orario fra due fonti storiche di SPY.
