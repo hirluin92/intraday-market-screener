@@ -1,0 +1,22 @@
+# Prezzi disponibili dopo la rottura di apertura
+
+Controllo aggiuntivo deciso dopo l'esame dei risultati, sulle stesse sedute di mercato statunitense del 2025 e 2026. Si verificano due gruppi già definiti. Il primo comprende le posizioni simulate del conto `orb_pre`. Il secondo comprende tutti i segnali rialzisti della rottura iniziale sulle coppie di titolo e data associate alle 64 pubblicazioni di risultati in `events/trimestrali.csv`. Il secondo gruppo può avere posizioni simultanee ed è descrittivo. I campioni si sovrappongono e non vanno sommati. Non si aggiungono filtri, non si scelgono nuovi orari o soglie e non si eseguono ordini.
+
+## Metodo
+
+Per ogni titolo e data si usano l'orario d'ingresso prestabilito e le 15.30 di New York. Ogni finestra si apre 500 millisecondi dopo l'istante di riferimento. Si richiedono le prime dieci quotazioni storiche SIP di Alpaca nella finestra dei cinque secondi successivi, ordinate in senso crescente. Si prende la prima con bid e ask positivi, bid strettamente inferiore all'ask e quantità positive su entrambi i lati. Non si considerano altre pagine. Le finestre coincidenti fra i due gruppi si raccolgono una volta sola. Se manca un lato, l'operazione non entra nel confronto appaiato. Non si sostituiscono né prezzi né operazioni. Una finestra senza aggiornamenti è distinta da una finestra con soli aggiornamenti invalidi.
+
+Si compra all'ask e si vende al bid. Si usano prima 1.000 USD frazionabili e poi il massimo numero intero di azioni entro lo stesso controvalore prima dei costi. Per il confronto con l'apertura dei due minuti le quantità vengono ricalcolate ai rispettivi prezzi di riferimento. Si sottraggono 0,70 USD e un ulteriore punto base su ciascun lato, oppure 2 USD e tre punti base per lato nella prova con costi maggiorati. Non si reinveste. L'esclusione delle tre sedute migliori si basa sulla somma del risultato delle operazioni di ogni data e viene ricalcolata separatamente per periodo, gruppo, scenario e taglia.
+
+L'apertura di una barra e l'aggiornamento della quotazione non sono simultanei. La differenza fra i due risultati include quindi il movimento del mercato oltre allo spread. I codici delle condizioni sono conservati senza interpretarli. Non si modellano quantità disponibili in azioni, ordini parziali, priorità in coda, vincoli sugli ordini frazionari o ritardo di rete. Una quotazione non garantisce esecuzione. Il controllo riutilizza le date già conosciute e non costituisce una conferma indipendente.
+
+Se un'azione intera costa più di 1.000 USD all'entrata, quella simulazione non apre alcuna posizione e non paga commissioni. Nel riepilogo delle azioni intere si contano a parte questi casi. Per confrontare i due prezzi sugli stessi segnali occorrono entrambi i lati della quotazione e un controvalore sufficiente per almeno un'azione in entrambe le rappresentazioni. Il riferimento storico completo a minuti resta disponibile anche per le sedute senza quote valide.
+
+## Come ripetere il confronto
+
+Dalla cartella del ciclo 2, dopo aver prodotto operazioni.csv e segnali_apertura.csv, eseguire `python -m unittest test_esecuzioni` e `python esecuzioni.py --root . --output esiti`. Il programma legge le finestre dall'archivio privato book senza richiedere nuove quotazioni. Controlla prima che i segnali e i prezzi a minuti coincidano con quelli usati per definire le finestre.
+
+- `book_quote.csv` riporta ciascuna finestra una sola volta. Il ritardo decorre dai 500 millisecondi già trascorsi. Lo scarto in punti base è positivo quando l'ask di ingresso supera il primo prezzo del minuto o il bid di uscita è inferiore.
+- `book_finestre_mancanti.csv` elenca le finestre senza aggiornamenti o con aggiornamenti inutilizzabili.
+- `book_operazioni.csv` conserva la provenienza del segnale, la fonte del prezzo, la taglia e l'esito di ogni prova. La voce `quote_incomplete` indica che almeno un lato non è osservabile. Non si presume che un'operazione non misurabile abbia reso zero.
+- `book_riepilogo.csv` presenta le righe `disponibili` per ogni fonte indipendentemente e `appaiate` per il confronto sui medesimi ingressi misurabili con entrambe le fonti. I conteggi per dati mancanti o capitale insufficiente si riferiscono all'intero gruppo per quella fonte. Il calo massimo è positivo e calcolato a posizioni chiuse per data. I totali del gruppo trimestrali sono somme di operazioni anche simultanee con 1.000 USD per posizione e non i risultati di un conto con una sola posizione.

@@ -1,0 +1,14 @@
+__pycache__/
+*.csv
+*.npz
+*.npy
+*.log
+*.ok
+*.zip
+book/
+events/
+quotes/
+esiti/
+minutes/
+antecedente/
+ref/

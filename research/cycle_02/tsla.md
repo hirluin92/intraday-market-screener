@@ -16,4 +16,11 @@ Per i medesimi giorni si calcola anche il risultato usando l'apertura dei due mi
 
 ## Riproduzione
 
-Dalla cartella del secondo ciclo, con Python 3.11, pandas e NumPy, eseguire `python -m unittest test_tsla` e `python tsla.py --root . --output esiti`. I dati privati in quotes permettono il ricalcolo senza collegarsi al conto. Il file fonti.csv è ricavato dallo storico SIP al minuto di TSLA, comprese le sedute del blocco di dicembre, confrontato per gli acquisti con le colonne entra ed esce del primo ciclo. Si conservano solo i prezzi necessari e gli orari UTC.
+Dalla cartella del secondo ciclo, con Python 3.12, pandas e NumPy, eseguire `python -m unittest test_tsla` e `python tsla.py --root . --output esiti`. I dati privati in quotes permettono il ricalcolo senza collegarsi al conto. Il file fonti.csv è ricavato dallo storico SIP al minuto di TSLA, comprese le sedute del blocco di dicembre, confrontato per gli acquisti con le colonne entra ed esce del primo ciclo. Si conservano solo i prezzi necessari e gli orari UTC.
+
+## Come leggere i risultati
+
+- `tsla_quote.csv` conserva la richiesta e il primo aggiornamento valido per ciascun lato. Il ritardo in millisecondi parte dall'istante minimo ammesso, già spostato di mezzo secondo. La colonna `scarto_avverso_bp` è positiva quando, rispetto all'apertura del minuto, l'ask di ingresso è più alto oppure il bid di uscita è più basso.
+- `tsla_operazioni.csv` contiene le singole simulazioni e `tsla_riepilogo.csv` le statistiche associate. Le colonne `sole_commissioni`, `netto` e `stress` rappresentano risultati dopo costi, in USD. Ogni scenario usa le stesse quantità. Il calo massimo è riportato come importo positivo.
+- `quote_segnale` usa le coppie ask e bid valide. `minuti_appaiati` usa le aperture dei minuti sulle stesse date. `minuti_segnale` usa tutti gli acquisti del primo ciclo e può quindi coincidere con il gruppo precedente. `minuti_senza_acquisto` considera le altre sedute. Questi gruppi servono per il confronto e non vanno sommati. Il numero di giorni cambia fra gruppi, quindi il confronto più diretto è tra le medie per operazione.
+- L'intera serie appartiene allo stesso titolo e le finestre di venti sedute si sovrappongono. Eventuali differenze fra gruppi possono dipendere anche da esposizioni a periodi o eventi diversi. Non è stato eseguito un test statistico aggiuntivo su questa regola già osservata.
