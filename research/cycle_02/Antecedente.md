@@ -1,0 +1,5 @@
+# Prova di robustezza su anni anteriori
+
+Dopo aver osservato i risultati principali del ciclo 2, prima di acquisire lo storico al minuto su queste otto azioni nel 2023–24, estendo tutte e quattro le prove di apertura con parametri identici a quelle sedute. Inizio dei dati il 18 novembre 2022 per il calcolo delle mediane. Il campione è antecedente, mai usato per queste otto serie al minuto nel primo ciclo. Alcuni dati giornalieri e lo stesso periodo di mercato sono già stati osservati. Non si aggiunge questo periodo al test statistico principale. Si riportano netto, costi maggiorati, anno, giornate migliori e sensibilità all'ordine di scelta.
+
+Per isolare l'effetto delle priorità fra segnali simultanei, mantenere il primo orario e provare tutte le otto origini della rotazione alfabetica, senza sceglierne una. Confrontare anche il risultato netto medio per segnale ammissibile, senza confonderne la somma con un conto. Le analisi di esecuzione sui prezzi denaro e lettera degli ingressi con filtro di premercato e delle occasioni dopo le trimestrali sono anch'esse decise dopo il confronto primario.
